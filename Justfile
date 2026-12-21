@@ -1,6 +1,6 @@
 # The only entry point for checking this repo.
 
-set shell := ["bash", "-euo", "pipefail", "-c"]
+set shell := ["mise", "exec", "--", "bash", "-euo", "pipefail", "-c"]
 
 # List the recipes.
 default:
@@ -8,5 +8,6 @@ default:
 
 # Lint the Markdown and the spelling of every tracked file.
 check:
+    scripts/check-justfile.sh
     rumdl check $(git ls-files '*.md')
     typos $(git ls-files)
