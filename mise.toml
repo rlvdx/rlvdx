@@ -3,8 +3,9 @@
 [tools]
 just = "1.58.0"
 rumdl = "0.2.78"
-shellcheck = "0.11.0"
 typos = "1.50.3"
+# The scripts the repos' recipes share: files, ci-verdict, check-justfile, check-mise.
+"github:FunDrivenDev/.github" = { version = "v0.2.0", asset_pattern = "just-helpers", bin = "just-helpers" }
 
 [settings]
 lockfile = true
