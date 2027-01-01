@@ -10,10 +10,9 @@ default:
 init:
     mise install --locked
 
-# Lint the Justfile, the mise setup, the scripts, the Markdown and the spelling of every tracked file.
+# Lint the Justfile, the mise setup, the Markdown and the spelling of every tracked file.
 check:
-    scripts/check-justfile.sh
-    scripts/check-mise.sh
-    shellcheck scripts/*.sh
+    just-helpers check-justfile
+    just-helpers check-mise
     rumdl check $(git ls-files '*.md')
     typos $(git ls-files)
